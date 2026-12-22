@@ -1,0 +1,137 @@
+/* ==========================================================================
+   JETONS DE DESIGN
+   Toutes les couleurs, polices et rayons de l'application sont définis ici.
+   Le style : noir et blanc, très sobre, comme les grandes applications de
+   transport. Le jaune des minicars reste la couleur de la marque, mais il
+   sert seulement d'accent (logo, minicar, mises en avant).
+   Pour changer l'identité visuelle, on ne touche qu'à ce fichier.
+   ========================================================================== */
+
+:root {
+  /* Bouton principal : noir sur blanc (l'inverse en mode sombre) */
+  --primary: #000000;
+  --primary-press: #2E2E2E;
+  --on-primary: #FFFFFF;
+
+  /* Couleur de la marque : le jaune des minicars */
+  --accent: #FFC72C;
+  --accent-press: #F2B600;
+  --accent-ink: #000000;      /* texte posé sur le jaune */
+  --accent-soft: #FFF4D1;
+  --accent-text: #7A5600;     /* jaune foncé lisible sur fond blanc */
+
+  /* Fonds et textes : blanc, noir et gris neutres */
+  --bg: #FFFFFF;
+  --surface: #F3F3F3;
+  --surface-2: #E8E8E8;
+  --line: #E2E2E2;
+  --ink: #000000;
+  --ink-2: #5E5E5E;
+  --ink-3: #A6A6A6;
+
+  /* Couleurs de sens */
+  --ok: #0E8345;      --ok-soft: #E6F2ED;
+  --warn: #8A5A00;    --warn-soft: #FFF2D9;
+  --danger: #DE1135;  --danger-soft: #FDEEEE;
+  --info: #276EF1;    --info-soft: #EEF3FE;
+
+  /* La carte : sol bleu très clair, lagune vive. Ces couleurs servent aux étiquettes
+     et à la carte à plat (js/ui/map.js). Les couleurs de la 3D (lumière, façades,
+     nuit) sont réglées à la fin de js/map/render.js. */
+  --map-land: #E7ECF6;
+  --map-street: #F6F8FC;
+  --map-road: #FFFFFF;
+  --map-road-edge: #C9D3E5;
+  --map-water: #4DA9F2;
+  --map-park: #CDE9D5;
+  --map-sand: #F4EDDC;
+  --map-label: #66738F;
+  --map-pill: #FFFFFF;        /* étiquettes des points relais */
+  --map-pill-ink: #1B2336;
+  --map-route-edge: #FFFFFF;  /* liseré autour des trajets */
+
+  /* Le verre : cartes translucides posées sur la carte */
+  --glass: rgba(255, 255, 255, .76);
+  --glass-line: rgba(255, 255, 255, .75);
+  --glass-shadow: 0 10px 34px rgba(30, 50, 100, .18);
+
+  /* Les dessins en perspective (illustrations) */
+  --art-ground: #E4E9F0;
+  --art-top: #FFFFFF;
+  --art-left: #EDF0F5;
+  --art-right: #D9DFE8;
+  --art-shadow: #0B1B3A;
+
+  --stage: #EDEDED;           /* fond autour du téléphone, sur ordinateur */
+
+  --shadow-1: 0 2px 10px rgba(0, 0, 0, .12);
+  --shadow-2: 0 -6px 28px rgba(0, 0, 0, .12);
+
+  --r-s: 8px;                 /* boutons, champs */
+  --r-m: 12px;                /* cartes, tuiles */
+  --r-l: 20px;                /* panneaux qui montent du bas */
+
+  --f-display: "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --ease: cubic-bezier(.22, .8, .24, 1);
+
+  /* Marges de sécurité (encoche, barre du bas). Le cadre de démo les remplace. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: light;
+}
+
+/* Mode sombre : on redéfinit seulement les jetons, jamais les composants */
+:root[data-mode="dark"] {
+  --primary: #FFFFFF;
+  --primary-press: #D6D6D6;
+  --on-primary: #000000;
+
+  --accent-soft: #3A2F0B;
+  --accent-text: #FFD25C;
+
+  --bg: #161616;
+  --surface: #242424;
+  --surface-2: #333333;
+  --line: #303030;
+  --ink: #FFFFFF;
+  --ink-2: #B3B3B3;
+  --ink-3: #757575;
+
+  --ok: #3FCB84;      --ok-soft: #12301F;
+  --warn: #F5B14A;    --warn-soft: #3A2A10;
+  --danger: #FF5B6E;  --danger-soft: #3E1620;
+  --info: #6C9BFF;    --info-soft: #14233F;
+
+  /* La carte de nuit : bleu profond, trajets lumineux */
+  --map-land: #0F1A4B;
+  --map-street: #142159;
+  --map-road: #20327A;
+  --map-road-edge: #0A123A;
+  --map-water: #060C2C;
+  --map-park: #0E3447;
+  --map-sand: #18224F;
+  --map-label: #9DB0EC;
+  --map-pill: #F2F5FF;
+  --map-pill-ink: #101833;
+  --map-route-edge: #060C2C;
+
+  --glass: rgba(18, 24, 48, .68);
+  --glass-line: rgba(255, 255, 255, .12);
+  --glass-shadow: 0 10px 34px rgba(0, 0, 0, .5);
+
+  --art-ground: #23272E;
+  --art-top: #4A515C;
+  --art-left: #3A404A;
+  --art-right: #2E333B;
+  --art-shadow: #000000;
+
+  --stage: #050505;
+
+  --shadow-1: 0 2px 10px rgba(0, 0, 0, .55);
+  --shadow-2: 0 -6px 28px rgba(0, 0, 0, .55);
+
+  color-scheme: dark;
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taama maquette</title>
+<!-- Appli installable : nom, icône et couleur (voir manifest.json et sw.js) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFC72C">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Taama">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/taama.css">
+</head>
+<body>
+
+<!-- La scène : sur ordinateur, le téléphone est centré dans un cadre. Sur téléphone, il prend tout l'écran. -->
+<div class="stage" id="stage">
+  <aside class="stage__side" id="side"></aside>
+
+  <div class="phone-wrap">
+    <div class="phone" id="phone">
+      <div class="phone__status" id="statusbar" aria-hidden="true"></div>
+      <main class="phone__screens" id="screens"></main>
+      <div class="phone__overlays" id="overlays"></div>
+      <!-- Zone invisible en haut à gauche : 3 appuis rapides ouvrent le menu Démo -->
+      <button class="demo-hotzone" id="demo-hotzone" aria-label="Ouvrir le menu Démo (3 appuis)"></button>
+    </div>
+  </div>
+
+  <button class="stage__demo" id="demo-btn" aria-label="Menu Démo" title="Menu Démo (touche D)"></button>
+</div>
+
+<!-- Page de présentation du projet (problème, solution, modèle économique) -->
+<div class="pitch" id="pitch" hidden></div>
+
+<!-- Page « Cartes » : les modèles de cartes NFC et QR code à imprimer -->
+<div class="pitch" id="cardspage" hidden></div>
+
+<!-- 1. Réglages et données d'exemple -->
+<script src="js/config.js"></script>
+<script src="js/data/trajets.js"></script>
+<script src="js/data/places.js"></script>
+<script src="js/data/people.js"></script>
+<script src="js/data/activity.js"></script>
+
+<!-- 2. Le cœur : outils, état, règles métier, faux serveur, navigation -->
+<script src="js/core/utils.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/logic.js"></script>
+<script src="js/core/api.js"></script>
+<script src="js/core/serveur.js"></script>
+<script src="js/core/router.js"></script>
+
+<!-- 3. Les briques d'interface réutilisables -->
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/art.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/ui/overlays.js"></script>
+<script src="js/ui/live.js"></script>
+<script src="js/ui/picker.js"></script>
+<script src="js/ui/cards.js"></script>
+
+<!-- 3 bis. La carte : ses données, les outils 3D, les formes, le dessin, les étiquettes, puis ses commandes -->
+<script src="js/map/geo.js"></script>
+<script src="js/map/gl.js"></script>
+<script src="js/map/reperes.js"></script>
+<script src="js/map/mesh.js"></script>
+<script src="js/map/render.js"></script>
+<script src="js/map/hud.js"></script>
+<script src="js/ui/map.js"></script>
+
+<!-- 4. Les écrans -->
+<script src="js/screens/onboarding.js"></script>
+<script src="js/screens/auth.js"></script>
+<script src="js/screens/kyc.js"></script>
+<script src="js/screens/student-home.js"></script>
+<script src="js/screens/student-lines.js"></script>
+<script src="js/screens/student-account.js"></script>
+<script src="js/screens/driver-home.js"></script>
+<script src="js/screens/driver-manage.js"></script>
+<script src="js/screens/admin.js"></script>
+<script src="js/screens/ticket.js"></script>
+<script src="js/screens/entreprise.js"></script>
+<script src="js/screens/card.js"></script>
+<script src="js/screens/shared.js"></script>
+<script src="js/screens/pitch.js"></script>
+
+<!-- 5. Menu Démo et démarrage -->
+<script src="js/demo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

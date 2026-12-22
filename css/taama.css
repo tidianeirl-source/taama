@@ -1,0 +1,208 @@
+/* ==========================================================================
+   STYLES AJOUTÉS AVEC TAAMA
+   Profil employé, recherche d'établissement, ticket jour, offre entreprise,
+   « Ma carte » (la carte qui se retourne), lecture NFC, page « Cartes ».
+   Les couleurs viennent toujours de tokens.css.
+   ========================================================================== */
+
+/* ---------- Choix du profil : trois cartes et le lien « Offre entreprise » ---------- */
+.rolecard { padding: 16px; }
+.bizlink { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; margin-top: 14px; padding: 14px 16px; border-radius: var(--r-m); box-shadow: inset 0 0 0 1.5px var(--line); }
+.bizlink b { display: block; font-size: 15px; }
+.bizlink span span { display: block; font-size: 13px; color: var(--ink-2); }
+.bizlink:active { transform: scale(.985); }
+
+/* ---------- Champ qui ouvre la recherche d'un lieu ---------- */
+.pickfield { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: var(--r-s); background: var(--surface); color: var(--ink-2); text-align: left; }
+.pickfield__val { flex: 1; min-width: 0; color: var(--ink); font-size: 16px; line-height: 1.25; }
+.pickfield--s { margin-top: 10px; min-height: 46px; }
+.pickfield--s .pickfield__val { font-size: 14.5px; color: var(--ink-2); }
+.pickfield:active { background: var(--surface-2); }
+
+/* La fenêtre de recherche, plein écran */
+.modal--pick .modal__panel { display: flex; flex-direction: column; padding-bottom: 0; }
+.pick { display: flex; flex-direction: column; flex: 1; min-height: 0; height: 100%; }
+.pick__top { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 10px; }
+.pick__top b { font-size: 17px; }
+.pick__list { flex: 1; min-height: 0; overflow-y: auto; margin: 4px -4px 0; padding: 0 4px; overscroll-behavior: contain; }
+.pick__foot { padding: 12px 0 calc(16px + var(--safe-bottom)); margin-top: auto; }
+
+/* ---------- Ticket jour ---------- */
+.tkopt { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px; border-radius: var(--r-m); background: var(--surface); box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .15s, background .15s; }
+.tkopt__check { flex: none; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink-3); color: transparent; }
+.tkopt[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--ink); }
+.tkopt[aria-pressed="true"] .tkopt__check { background: var(--ink); box-shadow: none; color: var(--bg); }
+.tkopt:disabled { opacity: .5; }
+.tkcard { box-shadow: inset 0 0 0 1.5px var(--line); background: var(--bg); }
+.tkcard--on { box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* ---------- Offre entreprise ---------- */
+.bizlogo { flex: none; width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; background: var(--ink); color: var(--accent); font-weight: 700; font-size: 22px; letter-spacing: .5px; }
+
+/* ---------- Ma carte : la carte se retourne quand on la touche ----------
+   Les deux faces sont posées l'une sur l'autre. Le verso est déjà tourné de 180°.
+   Quand on ajoute « is-flipped », tout le bloc tourne : on voit l'autre face. */
+.flip { display: block; width: 100%; max-width: 340px; margin: 6px auto 0; aspect-ratio: 856 / 540; perspective: 1100px; border-radius: 13px; }
+.flip__inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s var(--ease); }
+.flip.is-flipped .flip__inner { transform: rotateY(180deg); }
+.flip__face { position: absolute; inset: 0; border-radius: 13px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, .22), 0 0 0 1px rgba(0, 0, 0, .08); }
+.flip__face--verso { transform: rotateY(180deg); }
+.tcard { display: block; width: 100%; height: 100%; }
+.lookdot { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { .flip__inner { transition: none; } }
+
+/* ---------- Scan : le choix QR code / carte NFC, et l'animation NFC ---------- */
+.scan__modes { display: flex; gap: 6px; margin: 0 20px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .12); }
+.scan__modes button { flex: 1; height: 40px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 999px; color: #fff; font-weight: 600; font-size: 14px; }
+.scan__modes button[aria-selected="true"] { background: #fff; color: #000; }
+.scan__nfc { position: relative; width: 210px; height: 210px; display: grid; place-items: center; color: #fff; }
+.scan__nfc i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .55); animation: nfc-ring 2.1s ease-out infinite; opacity: 0; }
+.scan__nfc i:nth-child(2) { animation-delay: .7s; }
+.scan__nfc i:nth-child(3) { animation-delay: 1.4s; }
+.scan__nfc.is-found { color: var(--accent); }
+.scan__nfc.is-found i { animation: none; opacity: 1; border-color: var(--accent); inset: 26px; }
+@keyframes nfc-ring { from { transform: scale(.45); opacity: .9; } to { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scan__nfc i { animation: none; opacity: .5; } }
+
+/* ---------- Menu Démo : cinq comptes ---------- */
+.demo__accts { grid-template-columns: repeat(3, 1fr); }
+
+/* ---------- Page « Cartes » (elle reprend le cadre de la page de présentation) ---------- */
+.cardshero { padding: 34px 0 10px; max-width: 720px; }
+.cardshero h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.06; letter-spacing: -.02em; font-weight: 700; }
+.cardshero p { margin: 14px 0 20px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
+.cardsgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cardsgrid--one { grid-template-columns: minmax(0, 420px); }
+.cardsheet__pair { display: grid; gap: 10px; }
+.cardsheet figure { margin: 0; }
+.cardsheet .tcard { height: auto; border-radius: 3.6% / 5.7%; box-shadow: 0 10px 26px rgba(0, 0, 0, .16), 0 0 0 1px rgba(0, 0, 0, .1); }
+.cardsheet figcaption { margin-top: 5px; font-size: 12.5px; color: var(--ink-3); }
+.cardsheet h3 { margin-top: 12px; font-size: 17px; }
+.cardsheet p { margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.cardspec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cardspec div { padding: 14px 16px; border-radius: 12px; background: var(--surface); }
+.cardspec span { display: block; font-size: 13px; color: var(--ink-2); }
+.cardspec b { display: block; margin-top: 2px; font-size: 16px; }
+
+/* ---------- Page de présentation : abonnement ou ticket jour ---------- */
+.pitch__cmp { width: 100%; border-collapse: collapse; font-size: 15px; }
+.pitch__cmp th, .pitch__cmp td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.pitch__cmp thead th { font-size: 16px; }
+.pitch__cmp thead th:nth-child(2) { background: var(--accent); color: var(--accent-ink); border-radius: 12px 12px 0 0; }
+.pitch__cmp tbody td:nth-child(2) { background: var(--accent-soft); }
+.pitch__cmp tbody th { font-weight: 500; color: var(--ink-2); width: 26%; }
+.pitch__cmpwrap { overflow-x: auto; }
+.pitch__brand { display: flex; align-items: center; gap: 20px; padding: 22px; border-radius: 16px; background: var(--surface); }
+.pitch__brand b { display: block; font-size: 26px; letter-spacing: -.02em; }
+.pitch__brand span { color: var(--ink-2); }
+
+@media (max-width: 860px) {
+  .cardsgrid, .cardspec { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .cardsgrid, .cardspec { grid-template-columns: 1fr; }
+  .pitch__cmp { font-size: 13.5px; }
+  .pitch__cmp th, .pitch__cmp td { padding: 10px 8px; }
+}
+
+/* ---------- Petits téléphones (320 px de large) ---------- */
+@media (max-width: 360px) {
+  .tabs { gap: 5px; }
+  .tabs button { min-width: 0; padding: 0 4px; font-size: 12.5px; }
+  #le-price { font-size: 26px !important; }
+  .rolecard { padding: 13px 14px; }
+}
+a.btn { text-decoration: none; }
+
+/* ---------- Personnaliser ma carte ---------- */
+.cardedit__preview { max-width: 340px; margin: 6px auto 4px; border-radius: 13px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, .22), 0 0 0 1px rgba(0, 0, 0, .08); }
+.cardedit__preview .tcard { height: auto; }
+.cardedit__file { position: relative; width: auto; cursor: pointer; }
+/* Le vrai bouton « choisir un fichier » est invisible, posé sur toute la surface du bouton dessiné */
+.cardedit__file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.cardedit__file:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.plan[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--ink); }
+.plan[aria-pressed="true"] .plan__radio { box-shadow: inset 0 0 0 7px var(--ink); }
+
+/* ---------- L'atelier de carte : la carte reste en haut, les réglages défilent dessous ---------- */
+.ce__stage { padding: 4px 20px 12px; }
+.ce__stage .cardedit__preview { margin: 0 auto; }
+.cardedit__preview.is-draw { touch-action: none; cursor: crosshair; outline: 2px dashed var(--ink-3); outline-offset: 4px; }
+.cardedit__preview svg { pointer-events: none; -webkit-user-select: none; user-select: none; }
+.ce__tabs { padding: 0 20px 6px; gap: 6px; }
+.ce__tabs button { min-width: 0; padding: 0 4px; font-size: 13.5px; }
+.ce__panel .section-title:first-child { margin-top: 8px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .18); transition: transform .15s; }
+.swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .18), 0 0 0 3px var(--bg), 0 0 0 5.5px var(--ink); }
+.swatch:active { transform: scale(.92); }
+@media (max-height: 640px) {
+  .ce__stage .cardedit__preview { max-width: 250px; }
+  .ce__stage { padding-bottom: 8px; }
+}
+@media (max-width: 360px) { .ce__tabs button { font-size: 12.5px; } }
+
+/* Ticket jour : le plan des places du minicar (4 colonnes : 2 sièges, le couloir, 1 siège) */
+.seatmap { width: max-content; margin: 4px auto 0; padding: 12px; border-radius: 22px 22px 14px 14px; background: var(--surface); display: grid; grid-template-columns: repeat(4, 46px); gap: 8px; }
+.seatmap__driver { height: 46px; border-radius: 12px; display: grid; place-items: center; color: var(--ink-2, var(--ink-3)); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 10px; font-weight: 600; }
+.seat { height: 46px; border-radius: 12px 12px 8px 8px; background: var(--bg); box-shadow: inset 0 0 0 2px var(--ink); }
+.seat.is-taken { background: var(--ink-3); box-shadow: none; opacity: .55; }
+.seatmap__legend { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2, inherit); }
+.seatmap__legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; box-shadow: inset 0 0 0 1.5px var(--ink); background: var(--bg); }
+.seatmap__legend i.is-taken { background: var(--ink-3); box-shadow: none; opacity: .55; }
+.tkopt[data-full] { opacity: 1; }
+/* Petit écran : des sièges plus serrés, pour que le plan d'un 22 places tienne mieux */
+@media (max-height: 700px) {
+  .seatmap { grid-template-columns: repeat(4, 42px); gap: 6px; padding: 10px; }
+  .seat, .seatmap__driver { height: 38px; }
+}
+/* Les boutons du plan restent visibles en bas de la fenêtre, même si le plan défile */
+.seatmap__actions { position: sticky; bottom: -1px; padding: 10px 0 2px; background: var(--bg); }
+/* Scan : une carte ou un QR code refusé, et le bouton d'essai de la maquette */
+.scan__nfc.is-refused { color: #FF6B5E; }
+.scan__nfc.is-refused i { animation: none; opacity: 1; border-color: #FF6B5E; inset: 26px; }
+.scan__frame.is-refused { box-shadow: 0 0 0 5px #FF6B5E, 0 0 0 999px rgba(0, 0, 0, .45); }
+.scan__frame.is-refused .scan__line { display: none; }
+.scan__try { position: relative; z-index: 1; align-self: center; margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 99px; color: #fff; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+/* Scan : la carte physique du passager. En NFC, elle monte vers le téléphone ; en QR code, son verso se place dans le cadre. */
+.scan__card { position: absolute; left: 50%; top: 50%; width: 196px; margin: -62px 0 0 -98px; border-radius: 11px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, .55); opacity: 0; transform: translateY(150px) rotate(-10deg); transition: transform .75s cubic-bezier(.2, .8, .2, 1), opacity .3s; pointer-events: none; }
+.scan__card.is-in { opacity: 1; transform: translateY(26px) rotate(-5deg); }
+.scan__card svg { display: block; width: 100%; height: auto; }
+.scan__blank { display: block; aspect-ratio: 856 / 540; background: #D9D9D9; }
+.scan__frame .scan__card { width: 214px; margin: -67px 0 0 -107px; border-radius: 10px; box-shadow: none; transform: translateY(190px); }
+.scan__frame .scan__card.is-in { transform: none; }
+.scan__frame .scan__line { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .scan__card { transition: opacity .2s; transform: translateY(26px) rotate(-5deg); } .scan__frame .scan__card { transform: none; } }
+/* Scan, petit écran : l'étiquette passe sous le nom au lieu de le recouvrir */
+.scan__result .rowx { flex-wrap: wrap; }
+.scan__result .rowx > .grow { min-width: 130px !important; }
+
+/* Liste des passagers du chauffeur : celui qui monte en route */
+.pax__stop { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 13px; font-weight: 650; color: var(--info); }
+.pax__stop .ic { flex: none; }
+
+/* Présentation du projet : la grille de prix par zone */
+.pitch__zones { display: grid; gap: 6px; margin: 14px 0 16px; }
+.pitch__zones > div { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--bg-2, rgba(0, 0, 0, .05)); }
+.pitch__zones span { font-weight: 700; flex: none; }
+.pitch__zones em { font-style: normal; flex: 1; opacity: .7; }
+.pitch__zones b { flex: none; font-variant-numeric: tabular-nums; }
+
+/* Détail d'une ligne : les formules en cartes, à faire défiler de côté. La carte du mois est mise en avant. */
+.offers { position: relative; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -20px; padding: 16px 20px 6px; }
+.offers::-webkit-scrollbar { display: none; }
+.offer { position: relative; flex: none; width: 216px; scroll-snap-align: center; display: flex; flex-direction: column; padding: 24px 16px 16px; border-radius: 20px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); }
+.offer--main { background: var(--ink); color: var(--bg); box-shadow: 0 10px 24px rgba(0, 0, 0, .18); }
+.offer__tag { position: absolute; top: -12px; left: 14px; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.offer--main .offer__tag { background: var(--accent); color: var(--accent-ink); }
+.offer__name { font-family: var(--f-display); font-size: 22px; font-weight: 700; line-height: 1.15; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.offer--main .offer__name { border-bottom-color: rgba(255, 255, 255, .22); }
+.offer__list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; flex: 1; }
+.offer__list li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.3; }
+.offer__list .ic { flex: none; margin-top: 1px; color: var(--ok, #1B8A4B); }
+.offer--main .offer__list .ic { color: var(--accent); }
+.offer__price { margin: 16px 0 12px; }
+.offer__price b { display: block; font-family: var(--f-display); font-size: 27px; font-weight: 700; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.offer--main .offer__price b { color: var(--accent); }
+.offer__price span { font-size: 13px; opacity: .7; }
+.offer .btn { width: 100%; }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taama, cartes à imprimer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   LA PLANCHE À IMPRIMER
+   Une page du PDF = une face de carte.
+   Carte finie : 85,6 × 54 mm. Fond perdu : 3 mm tout autour (le fond déborde).
+   Marge de travail : 5 mm de plus, pour les traits de coupe.
+   Taille de la page : 85,6 + 2 × (3 + 5) = 101,6 mm ; 54 + 2 × (3 + 5) = 70 mm.
+   Pour obtenir le PDF : Imprimer, puis « Enregistrer au format PDF », marges « Aucune ».
+   ========================================================================== */
+@page { size: 101.6mm 70mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; background: #E9E9E9; color: #000; }
+
+.intro { max-width: 760px; margin: 0 auto; padding: 34px 20px 8px; }
+.intro h1 { margin: 0; font-size: 30px; letter-spacing: -.02em; }
+.intro p { margin: 10px 0 0; line-height: 1.5; color: #4d4d4d; max-width: 62ch; }
+.intro button { margin-top: 18px; height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #000; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.intro button:focus-visible { outline: 3px solid #FFC72C; outline-offset: 2px; }
+
+.sheets { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; padding: 24px 20px 60px; }
+.sheet { position: relative; width: 101.6mm; height: 70mm; background: #fff; box-shadow: 0 6px 22px rgba(0, 0, 0, .14); break-after: page; break-inside: avoid; overflow: hidden; }
+.sheet svg.tcard { position: absolute; left: 5mm; top: 5mm; width: 91.6mm; height: 60mm; display: block; }
+/* Les traits de coupe : ils marquent le bord de la carte finie (à 8 mm du bord de la page) */
+.crop { position: absolute; background: #000; }
+.crop--v { width: .2mm; height: 4mm; }
+.crop--h { height: .2mm; width: 4mm; }
+.sheet small { position: absolute; left: 8mm; bottom: .9mm; font-size: 5.5pt; color: #555; letter-spacing: .02em; }
+
+@media print {
+  body { background: #fff; }
+  .intro { display: none; }
+  .sheets { display: block; padding: 0; }
+  .sheet { box-shadow: none; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Taama, cartes à imprimer</h1>
+  <p>7 modèles, recto et verso : 14 pages. Chaque page contient une face de carte au format 85,6 × 54 mm, avec 3 mm de fond perdu et des traits de coupe. Les noms et les numéros sont des exemples.</p>
+  <button onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+</div>
+<div class="sheets" id="sheets"></div>
+
+<script src="js/config.js"></script>
+<script src="js/ui/art.js"></script>
+<script src="js/ui/cards.js"></script>
+<script>
+(function () {
+  var K = App.cards;
+  /* Les titulaires d'exemple (noms inventés) */
+  var aya = { id: 'e01', name: 'Aya Kouamé', initials: 'AK', type: 'Étudiante', org: 'Université Félix Houphouët-Boigny', number: 'TM 2026 4821 0417', until: '12/2027' };
+  var adama = { id: 'm01', name: 'Adama Bamba', initials: 'AB', type: 'Employé', org: 'Nimba Conseil', role: 'Comptable', company: 'Nimba Conseil', companyInitials: 'NC', number: 'TM 2026 7306 1158', until: '12/2027' };
+  var ibrahim = { id: 'd1', name: 'Ibrahim Koné', initials: 'IK', type: 'Chauffeur', org: 'Toyota HiAce, 4821 HK 01', number: 'TM 2026 1954 0032', until: '12/2027' };
+  var who = { 'nfc-soleil': aya, 'nfc-nuit': ibrahim, 'nfc-clair': adama, 'qr-soleil': adama, 'qr-nuit': aya, 'qr-clair': ibrahim, entreprise: adama };
+
+  // Les 8 traits de coupe : 2 par coin, dans la marge, à l'aplomb du bord de la carte finie
+  var marks = '';
+  [8, 93.6].forEach(function (x) {
+    marks += '<i class="crop crop--v" style="left:' + (x - .1) + 'mm;top:0"></i><i class="crop crop--v" style="left:' + (x - .1) + 'mm;bottom:0"></i>';
+  });
+  [8, 62].forEach(function (y) {
+    marks += '<i class="crop crop--h" style="top:' + (y - .1) + 'mm;left:0"></i><i class="crop crop--h" style="top:' + (y - .1) + 'mm;right:0"></i>';
+  });
+
+  var html = '';
+  K.MODELS.forEach(function (m) {
+    ['recto', 'verso'].forEach(function (side) {
+      html += '<div class="sheet">' + K.svg(m, side, who[m.id], { bleed: true }) + marks +
+        '<small>Taama, modèle ' + m.name + ', ' + side + '. Format fini 85,6 × 54 mm, fond perdu 3 mm.</small></div>';
+    });
+  });
+  document.getElementById('sheets').innerHTML = html;
+})();
+</script>
+</body>
+</html>
