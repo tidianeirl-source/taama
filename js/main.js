@@ -135,7 +135,7 @@
       e.preventDefault();
       const b = document.createElement('button');
       b.id = 'installer'; b.textContent = 'Installer l’appli Taama';
-      b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:60;font:600 14px/1 system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:0;color:#000;background:#FFC72C;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+      b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top, 0px));z-index:60;font:600 14px/1 system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:0;color:#000;background:#FFC72C;box-shadow:0 6px 20px rgba(0,0,0,.25)';
       b.addEventListener('click', () => { b.remove(); e.prompt(); });
       document.body.appendChild(b);
       setTimeout(() => b.remove(), 20000);          // il ne reste pas en travers de l'écran

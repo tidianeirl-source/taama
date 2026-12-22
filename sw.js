@@ -1,7 +1,7 @@
 /* Écrit par outils/faire-hors-connexion.py : ne pas modifier à la main.
    Ce fichier fait de la maquette une appli installable, qui marche aussi sans connexion.
    Règle : avec du réseau, on prend toujours la dernière version ; sans réseau, la copie gardée sur l'appareil. */
-const VERSION = 'taama-9ff4a7bd2e55';
+const VERSION = 'taama-427703237bc8';
 const FICHIERS = [
  "index.html",
  "cartes.html",
