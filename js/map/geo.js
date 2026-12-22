@@ -38,12 +38,19 @@
   G.onChange = fn => { listeners.push(fn); };
   G.offChange = fn => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); };
 
-  function script(name) {
-    if (asked[name]) return;
+  /* Sur un réseau lent (téléphone en 4G), un fichier peut échouer : on le redemande 3 fois avant d'abandonner,
+     sinon la carte resterait vide jusqu'au prochain rechargement. */
+  function script(name, essai) {
+    if (asked[name] && !essai) return;
     asked[name] = true;
     const s = document.createElement('script');
-    s.src = DIR + name; s.async = true;
-    s.onerror = () => { asked[name] = 'absent'; };
+    s.src = DIR + name + (essai ? '?essai=' + essai : ''); s.async = true;
+    s.onerror = () => {
+      s.remove();
+      const n = (essai || 0) + 1;
+      if (n > 3) { asked[name] = 'absent'; return; }
+      setTimeout(() => script(name, n), n * 2000);
+    };
     document.head.appendChild(s);
   }
 

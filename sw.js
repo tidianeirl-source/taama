@@ -1,7 +1,7 @@
 /* Écrit par outils/faire-hors-connexion.py : ne pas modifier à la main.
    Ce fichier fait de la maquette une appli installable, qui marche aussi sans connexion.
    Règle : avec du réseau, on prend toujours la dernière version ; sans réseau, la copie gardée sur l'appareil. */
-const VERSION = 'taama-e8063c675e2b';
+const VERSION = 'taama-9ff4a7bd2e55';
 const FICHIERS = [
  "index.html",
  "cartes.html",
@@ -146,7 +146,13 @@ const FICHIERS = [
  "js/ui/picker.js"
 ];
 
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
+/* Les fichiers sont gardés un par un, sans presser : tous à la fois, ils prenaient tout le réseau d'un téléphone
+   et la carte de la page ouverte n'arrivait plus. Un fichier qui échoue n'empêche pas les autres. */
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(VERSION);
+  for (const f of FICHIERS) { try { if (!(await c.match(f))) await c.add(f); } catch (err) {} }
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(noms => Promise.all(noms.filter(n => n !== VERSION).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
